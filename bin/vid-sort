@@ -12,8 +12,8 @@ SRCDIR="$1"
 TARGETDIR="$2"
 WRDDIR="../weird"
 
-echo mkdir -p "$TARGETDIR"
-echo mkdir -p "$WRDDIR"
+printf 'mkdir -p %q\n' "$TARGETDIR"
+printf 'mkdir -p %q\n' "$WRDDIR"
 
 while IFS= read -r -d '' fname; do
 
@@ -35,13 +35,14 @@ while IFS= read -r -d '' fname; do
 
     new_dir="$TARGETDIR/$YEAR/$MONTH"
     SUM=$(md5sum "$fname" | cut -d ' ' -f 1)
-    new_name=$(echo "$T $SUM" | sed "s/T/_/gi;s/:/-/gi;s/\..* //gi;s/ /_/g;s/$/.${fname##*.}/gi")
+    ext=$(echo "${fname##*.}" | tr '[:upper:]' '[:lower:]')
+    new_name=$(echo "$T $SUM" | sed "s/T/_/gi;s/:/-/gi;s/\..* //gi;s/ /_/g").$ext
     #new_name=$(echo "$T" | sed 's/T/_/gi;s/:/-/gi;s/\..*//gi;s/$/.mov/gi')
 
-    echo "mkdir -p $new_dir"
-    echo mv -nv \""$fname"\" "$new_dir/$new_name"
+    printf 'mkdir -p %q\n' "$new_dir"
+    printf 'mv -nv %q %q\n' "$fname" "$new_dir/$new_name"
   else
-    echo mv -nv \""$fname"\" "$WRDDIR"/
+    printf 'mv -nv %q %q/\n' "$fname" "$WRDDIR"
     echo "ERROR: Could not extract info for $fname" > /dev/stderr
   fi
 done <   <(find "$SRCDIR" \( -iname '*.mov' -o -iname '*.mp4' \) -print0)
