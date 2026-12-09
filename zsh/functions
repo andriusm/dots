@@ -14,6 +14,57 @@ function h() {
 	[[ -n $hcmd ]] && eval $hcmd
 }
 
+function j() {
+	local sel
+	sel=$(find -H "$HOME/vinted" -mindepth 1 -maxdepth 1 -type d | rev | cut -d '/' -f1 | rev | fzf)
+
+	if [ -z "$TMUX" ] && [ "$TERM_PROGRAM" = "rex" ]; then
+		[ -n "$sel" ] && cd "$HOME/vinted/$sel"
+	else
+		tmux list-sessions | grep -q "^$sel:"
+		if [ $? -eq 0 ]; then
+			if [ -n "$TMUX" ]; then
+				tmux switch-client -t "$sel"
+			else
+				tmux attach-session -t "$sel"
+			fi
+		else
+			if [ -n "$TMUX" ]; then
+				tmux new-session -d -c "$HOME/vinted/$sel" -s "$sel"
+				tmux switch-client -t "$sel"
+			else
+				tmux new-session -c "$HOME/vinted/$sel" -s "$sel"
+			fi
+		fi
+	fi
+}
+
+function tt() {
+	sel=$(date +%Y-%m-%d)
+	DIR="$HOME/1_main/work/$sel"
+	mkdir -p "$DIR"
+
+	if [ -z "$TMUX" ] && [ "$TERM_PROGRAM" = "rex" ]; then
+		cd "$DIR"
+	else
+		tmux list-sessions | grep -q "^$sel:"
+		if [ $? -eq 0 ]; then
+			if [ -n "$TMUX" ]; then
+				tmux switch-client -t "$sel"
+			else
+				tmux attach-session -t "$sel"
+			fi
+		else
+			if [ -n "$TMUX" ]; then
+				tmux new-session -d -c "$DIR" -s "$sel"
+				tmux switch-client -t "$sel"
+			else
+				tmux new-session -c "$DIR" -s "$sel"
+			fi
+		fi
+	fi
+}
+
 function current_branch() {
 	ref=$(git symbolic-ref HEAD 2> /dev/null) || \
 	    ref=$(git rev-parse --short HEAD 2> /dev/null) || return

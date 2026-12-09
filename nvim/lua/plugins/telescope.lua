@@ -16,6 +16,14 @@ return {
 			pickers = {
 				find_files = {
 					-- theme = 'ivy',
+					hidden = true,
+					file_ignore_patterns = { '%.git/' },
+				},
+				live_grep = {
+					additional_args = { '--hidden', '--glob', '!**/.git/*' },
+				},
+				grep_string = {
+					additional_args = { '--hidden', '--glob', '!**/.git/*' },
 				},
 			}
 		}
