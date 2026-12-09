@@ -8,6 +8,13 @@ if [ $# -lt 2 ]; then
   exit
 fi
 
+for cmd in exiv2 md5sum; do
+  if ! command -v "$cmd" >/dev/null; then
+    echo "ERROR: '$cmd' not found" > /dev/stderr
+    exit 1
+  fi
+done
+
 SRCDIR="$1"
 TARGETDIR="$2"
 WRDDIR="$TARGETDIR/../weird"
