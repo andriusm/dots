@@ -28,6 +28,11 @@ while IFS= read -r -d '' fname; do
     T=$(ffprobe -v quiet -print_format flat -show_format "$fname" | grep creation_time | cut -d '"' -f 2 | cut -d '.' -f 1 | sed 's/T/_/g;s/:/-/g')
   fi
 
+  if [[ ! $T =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || [ "${T:0:4}" -lt 1980 ]; then
+    echo "WARN: Invalid or missing date '$T', using mtime for '$fname'" > /dev/stderr
+    T=$(stat "$fname" | grep Modify | cut -d ' ' -f 2-3 | cut -d '.' -f 1 | sed 's/ /_/;s/:/-/g')
+  fi
+
   if [ -n "$T" ]
   then
     YEAR=$(echo "$T" | cut -d '-' -f 1)
