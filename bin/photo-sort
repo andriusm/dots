@@ -10,7 +10,7 @@ fi
 
 SRCDIR="$1"
 TARGETDIR="$2"
-WRDDIR="../weird"
+WRDDIR="$TARGETDIR/../weird"
 
 printf 'mkdir -p %q\n' "$TARGETDIR"
 printf 'mkdir -p %q\n' "$WRDDIR"
