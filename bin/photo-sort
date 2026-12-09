@@ -37,7 +37,9 @@ while IFS= read -r -d '' fname; do
     if [ \( -n "$YEAR" \) ] && [ \( -n "$MONTH" \) ]
     then
       new_dir="$TARGETDIR/$YEAR/$MONTH"
-      new_name=$(echo "$D $T $SUM" | sed 's/:/-/gi;s/ /_/gi;s/$/.jpg/gi')
+      ext=$(echo "${fname##*.}" | tr '[:upper:]' '[:lower:]')
+      [ "$ext" = "jpeg" ] && ext="jpg"
+      new_name=$(echo "$D $T $SUM" | sed 's/:/-/gi;s/ /_/gi').$ext
 
       echo "mkdir -p $new_dir"
       echo mv -nv \""$fname"\" "$new_dir/$new_name"
