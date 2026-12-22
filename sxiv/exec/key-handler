@@ -1,46 +1,66 @@
 #!/bin/sh
 
+BASE_DIR="/run/media/crash/archive/synced/photos/tags"
+
+function xfer() {
+    dir="$1"
+    TARGET_DIR="$BASE_DIR/$dir"
+    mkdir -p "$TARGET_DIR"
+    mv "$file" "$TARGET_DIR"
+    notify-send -t 3000 "xfered $file to $dir"
+}
+
 while read file
 do
   fullpath="$(pwd)\n$(du -sh $file)"
   target="$HOME/chosen"
 
   case "$1" in
-  "c")
+  "C")
       notify-send -t 3000 "copying $file"
       mkdir -p $target
       cp "$file" "$target"
   ;;
+  "T")
+      xfer "trash" 
+  ;;
   "t")
-      notify-send -t 3000 "trashing $file"
-      mv "$file" /run/media/andrius/archive/trash
+      xfer "things" 
   ;;
   "d")
-      notify-send -t 3000 "trashing $file"
-      mv "$file" /run/media/andrius/nvme-data/trash
+      xfer "docs" 
   ;;
-  "p")
-      mv "$file" /run/media/andrius/nvme-data/pics/papers/
-  ;;
-  "s")
-      mv "$file" /run/media/andrius/nvme-data/pics/statybos/
+  "b")
+      xfer "building" 
   ;;
   "w")
-      mv "$file" /run/media/andrius/nvme-data/pics/work/
+      xfer "work" 
   ;;
   "o")
-      mv "$file" /run/media/andrius/nvme-data/pics/other/
+      xfer "other" 
   ;;
-  "g")
-      mv "$file" /run/media/andrius/nvme-data/pics/drawings/
+  "s")
+      xfer "screenshot" 
+  ;;
+  "r")
+      xfer "drawings" 
+  ;;
+  "p")
+      xfer "prices" 
+  ;;
+  "l")
+      xfer "blur" 
   ;;
   "f")
-      mv "$file" /run/media/andrius/nvme-data/pics/food/
+      xfer "food" 
   ;;
-  # "b")
-  #     rm "$file"
-  # ;;
-  "r")
+  "m")
+      xfer "me" 
+  ;;
+  "c")
+      xfer "censore" 
+  ;;
+  "R")
       TDIR="/tmp/photos-`date +'%Y-%m-%d'`"
       mkdir -p "$TDIR"
       fname=`echo $file | rev | cut -d '/' -f 1 | rev`
