@@ -76,6 +76,10 @@ vim.lsp.config('html', {
   },
 })
 
+vim.lsp.config('gopls', {
+  cmd = { 'gopls', '-remote=auto' },
+})
+
 vim.lsp.config('yamlls', {
   filetypes = {
     'yaml', 'yaml.docker-compose', 'yaml.gitlab', 'yaml.helm-values',

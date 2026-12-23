@@ -215,5 +215,4 @@ vim.keymap.set("n", "<leader>xo", function() require('toolbox.git').find_pr_of_c
 
 vim.keymap.set("n", "<localleader>w", '<cmd>ExecuteHttpRequest<CR>')
 vim.keymap.set("n", "<leader>xl", "<cmd>lua OpenKibanaLogs()<CR>")
-vim.keymap.set("n", "<leader>xf", "<cmd>lua OpenFeature()<CR>")
 vim.keymap.set("n", "<leader>xr", "<cmd>lua CoreRevision()<CR>")
