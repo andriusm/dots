@@ -29,6 +29,7 @@ vim.keymap.set("n", "<leader>ve", ":edit $HOME/.config/nvim/init.lua<CR>")
 vim.keymap.set("n", "<leader>vl", ":edit $HOME/.config/lf/lfrc<CR>")
 vim.keymap.set("n", "<leader>vw", ":edit $HOME/.config/wezterm/wezterm.lua<CR>")
 vim.keymap.set("n", "<leader>vz", ":edit $HOME/.config/zsh/.zshrc<CR>")
+vim.keymap.set("n", "<leader>vs", ":edit $HOME/.config/nvim/snippets/all.snippets<cr>")
 
 vim.keymap.set("n", ";", ":")
 
