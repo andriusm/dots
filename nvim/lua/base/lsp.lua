@@ -78,4 +78,11 @@ vim.lsp.config('html', {
   },
 })
 
+vim.lsp.config('yamlls', {
+  filetypes = {
+    'yaml', 'yaml.docker-compose', 'yaml.gitlab', 'yaml.helm-values',
+    'yaml.ghaction', 'yaml.openapi', 'yaml.asyncapi',
+  },
+})
+
 vim.lsp.enable({ 'lua_ls', 'vimls', 'gopls', 'ruby_lsp', 'eslint', 'ts_ls', 'html', 'clangd', 'bashls', 'groovyls', 'regols', 'dockerls', 'sqlls', 'jsonnet_ls', 'yamlls', 'jsonls' })
