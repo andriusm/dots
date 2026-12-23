@@ -1,5 +1,5 @@
 -- See `:help vim.keymap.set()`
-vim.keymap.set({ 'n', 'v' }, '<Space>', '<Nop>', { silent = true })
+vim.keymap.set({ 'n', 'x' }, '<Space>', '<Nop>', { silent = true })
 
 -- Remap for dealing with word wrap
 vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
@@ -32,8 +32,8 @@ vim.keymap.set("n", "<leader>vz", ":edit $HOME/.config/zsh/.zshrc<CR>")
 
 vim.keymap.set("n", ";", ":")
 
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv")
+vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv")
 
 vim.keymap.set("n", "J", "mzJ`z")
 
@@ -43,11 +43,11 @@ vim.keymap.set("n", "N", "Nzzzv")
 vim.keymap.set("x", "<leader>p", "\"_dP")
 
 vim.keymap.set("n", "<leader>y", "\"+y")
-vim.keymap.set("v", "<leader>y", "\"+y")
+vim.keymap.set("x", "<leader>y", "\"+y")
 vim.keymap.set("n", "<leader>Y", "\"+Y")
 
 vim.keymap.set("n", "<leader>d", "\"_d")
-vim.keymap.set("v", "<leader>d", "\"_d")
+vim.keymap.set("x", "<leader>d", "\"_d")
 
 vim.keymap.set("n", "<leader>fm", function() vim.lsp.buf.format() end)
 
@@ -184,7 +184,7 @@ end, { desc = '[S]earch [C]urrent-dir [G]rep' })
 
 vim.keymap.set('n', '<space><space>x', ':source %<CR>')
 vim.keymap.set('n', '<space>xx', ':.lua<CR>')
-vim.keymap.set('v', '<space>xx', ':lua<CR>')
+vim.keymap.set('x', '<space>xx', ':lua<CR>')
 vim.keymap.set("n", "<leader>de", function() vim.diagnostic.enable(true) end)
 vim.keymap.set("n", "<leader>dd", function() vim.diagnostic.enable(false) end)
 vim.keymap.set("n", "<space>z",  function()
@@ -200,9 +200,9 @@ vim.keymap.set("n", "<leader>k", ":cprev<CR>", { desc = 'Quickfix: previous' })
 -- custom
 vim.keymap.set('n', '<leader>fi', function() require('toolbox').file_info() end)
 
-vim.keymap.set('v', '<leader>xd', ':lua decode_base64_selection()<CR>')
-vim.keymap.set('v', '<leader>xe', ':lua encode_base64_selection()<CR>')
-vim.keymap.set('v', '<leader>xu', ':lua urldecode_selection()<CR>')
+vim.keymap.set('x', '<leader>xd', ':lua decode_base64_selection()<CR>')
+vim.keymap.set('x', '<leader>xe', ':lua encode_base64_selection()<CR>')
+vim.keymap.set('x', '<leader>xu', ':lua urldecode_selection()<CR>')
 
 vim.keymap.set("n", "<leader>xc", function()
   if vim.o.background == "dark" then
