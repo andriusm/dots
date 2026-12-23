@@ -141,7 +141,7 @@ function M.execute_http_request()
 
   -- Extract HTTP verb, URL, and JSON body
   -- local http_verb, url = comment_lines[2]:match("/%*(%w+)%s+\"([^\"]+)\"")
-  local http_verb, url = comment_lines[2]:match("(%w+) (http?://.*)")
+  local http_verb, url = (comment_lines[2] or ''):match("(%w+) (https?://%S+)")
   local json_body = table.concat(comment_lines, "\n", 3, #comment_lines - 1)
 
   if not http_verb or not url then
@@ -149,29 +149,23 @@ function M.execute_http_request()
     return
   end
 
-  -- Prepare curl command
-  local curl_cmd
+  local curl_cmd = { 'curl', '-sS', '-X', http_verb }
   if http_verb == "POST" then
-    curl_cmd = string.format('curl -s -X %s -d \'%s\' %s', http_verb, json_body, url)
-  else
-    curl_cmd = string.format('curl -s -X %s %s', http_verb, url)
+    vim.list_extend(curl_cmd, { '--data-raw', json_body })
   end
+  table.insert(curl_cmd, url)
 
-  -- Execute curl command (async)
-  vim.system({ 'sh', '-c', curl_cmd }, { text = true }, function(result)
+  vim.system(curl_cmd, { text = true }, function(result)
     vim.schedule(function()
-      local response = result.stdout or ''
-      if response:sub(-1) == "\n" then
-        response = response:sub(1, -2)
+      if result.code ~= 0 then
+        vim.notify(vim.trim(result.stderr), vim.log.levels.ERROR)
+        return
       end
 
-      local response_lines = vim.split(response, '\n')
-      vim.api.nvim_buf_set_lines(bufnr, end_line + 1, end_line + #response_lines + 1, false, response_lines)
+      local response = result.stdout:gsub('\n$', '')
+      vim.api.nvim_buf_set_lines(bufnr, end_line, end_line, false, vim.split(response, '\n'))
     end)
   end)
-  --
-  -- use this to add new lines, instead of replacing
-  -- vim.api.nvim_buf_set_lines(bufnr, end_line + 1, end_line + #response_lines, false, response_lines)
 end
 
 -- Command to call the function
