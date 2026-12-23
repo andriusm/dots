@@ -183,11 +183,10 @@ end, { desc = '[S]earch [C]urrent-dir [G]rep' })
 
 -- meta 
 
-vim.keymap.set('n', '<space><space>x', ':source %<CR>')
+vim.keymap.set('n', '<leader>xs', ':source %<CR>')
 vim.keymap.set('n', '<space>xx', ':.lua<CR>')
 vim.keymap.set('x', '<space>xx', ':lua<CR>')
-vim.keymap.set("n", "<leader>de", function() vim.diagnostic.enable(true) end)
-vim.keymap.set("n", "<leader>dd", function() vim.diagnostic.enable(false) end)
+vim.keymap.set("n", "<leader>xt", function() vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end, { desc = 'Toggle diagnostics' })
 vim.keymap.set("n", "<space>z",  function()
   local current_line = vim.api.nvim_get_current_line()
   local output = vim.fn.systemlist({ "zsh", "-c", current_line })

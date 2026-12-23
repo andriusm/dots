@@ -6,15 +6,22 @@ return {
 		build = ':TSUpdate',
 		config = function()
 			local to_install = vim.tbl_filter(function(lang)
-				return not pcall(vim.treesitter.language.add, lang)
-			end, { 'go', 'lua' })
+				return not vim.treesitter.language.add(lang)
+			end, { 'go', 'lua', 'ruby', 'typescript', 'tsx', 'python' })
 			if #to_install > 0 then
 				require('nvim-treesitter').install(to_install)
 			end
 
+			local syntax_based_indent = {
+				'ruby', 'python', 'javascript', 'javascriptreact', 'typescript', 'typescriptreact',
+			}
+
 			vim.api.nvim_create_autocmd('FileType', {
 				callback = function(event)
 					pcall(vim.treesitter.start, event.buf)
+					if vim.list_contains(syntax_based_indent, event.match) then
+						vim.bo[event.buf].syntax = 'on'
+					end
 				end,
 			})
 		end,
