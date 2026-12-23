@@ -30,6 +30,5 @@ require('lazy').setup({
   { 'vim-test/vim-test' },
   { 'folke/which-key.nvim',  opts = {} },
   { 'theHamsta/nvim-dap-virtual-text' },
-  { 'nvim-telescope/telescope-dap.nvim' },
   { "immanuwell/droast.nvim" },
 }, {})
