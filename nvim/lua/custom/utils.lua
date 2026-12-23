@@ -9,24 +9,33 @@
 
 local M = {}
 
-function _G.urldecode_selection()
+local function transform_selection(transform)
     local start_pos = vim.api.nvim_buf_get_mark(0, '<')
     local end_pos = vim.api.nvim_buf_get_mark(0, '>')
-    local lines = vim.api.nvim_buf_get_lines(0, start_pos[1] - 1, end_pos[1], false)
+    local start_row, start_col = start_pos[1] - 1, start_pos[2]
+    local end_row, end_col = end_pos[1] - 1, end_pos[2]
+    local last_line = vim.api.nvim_buf_get_lines(0, end_row, end_row + 1, true)[1]
 
-    if #lines == 0 then return end
-
-    local text = table.concat(lines, '\n')
-    text = text:gsub('+', ' '):gsub('%%(%x%x)', function(h)
-        return string.char(tonumber(h, 16))
-    end)
-
-    local decoded_lines = {}
-    for line in text:gmatch("([^\n]*)\n?") do
-        table.insert(decoded_lines, line)
+    if vim.fn.visualmode() == 'V' then
+        start_col = 0
+        end_col = #last_line
+    elseif end_col < #last_line then
+        end_col = end_col + 1 + vim.str_utf_end(last_line, end_col + 1)
+    else
+        end_col = #last_line
     end
 
-    vim.api.nvim_buf_set_lines(0, start_pos[1] - 1, end_pos[1], false, decoded_lines)
+    local lines = vim.api.nvim_buf_get_text(0, start_row, start_col, end_row, end_col, {})
+    local text = transform(table.concat(lines, '\n'))
+    vim.api.nvim_buf_set_text(0, start_row, start_col, end_row, end_col, vim.split(text, '\n', { plain = true }))
+end
+
+function _G.urldecode_selection()
+    transform_selection(function(text)
+        return (text:gsub('+', ' '):gsub('%%(%x%x)', function(h)
+            return string.char(tonumber(h, 16))
+        end))
+    end)
 end
 
 -- --------------------------------------------------------------------------------
@@ -61,53 +70,14 @@ local function base64_encode(data)
     end)..({ '', '==', '=' })[#data % 3 + 1])
 end
 
-local function get_selection_text()
-    local start_pos = vim.api.nvim_buf_get_mark(0, '<')
-    local end_pos = vim.api.nvim_buf_get_mark(0, '>')
-    local lines = vim.api.nvim_buf_get_lines(0, start_pos[1] - 1, end_pos[1], false)
-
-    if #lines == 0 then return end
-
-    local text = table.concat(lines, '\n')
-    return text
-end
-
-local function write_text_to_selection(text)
-    local start_pos = vim.api.nvim_buf_get_mark(0, '<')
-    local end_pos = vim.api.nvim_buf_get_mark(0, '>')
-    local new_lines = {}
-
-    for line in text:gmatch("([^\n]*)\n?") do
-        table.insert(new_lines, line)
-    end
-
-    vim.api.nvim_buf_set_lines(0, start_pos[1] - 1, end_pos[1], false, new_lines)
-end
-
 -- Function to encode selected text in Neovim
 function _G.encode_base64_selection()
-    local input = get_selection_text()
-    local output = base64_encode(input)
-    write_text_to_selection(output)
+    transform_selection(base64_encode)
 end
 
 -- Function to decode selected text in Neovim
 function _G.decode_base64_selection()
-    local start_pos = vim.api.nvim_buf_get_mark(0, '<')
-    local end_pos = vim.api.nvim_buf_get_mark(0, '>')
-    local lines = vim.api.nvim_buf_get_lines(0, start_pos[1] - 1, end_pos[1], false)
-
-    if #lines == 0 then return end
-
-    local text = table.concat(lines, '\n')
-    text = base64_decode(text)
-
-    local decoded_lines = {}
-    for line in text:gmatch("([^\n]*)\n?") do
-        table.insert(decoded_lines, line)
-    end
-
-    vim.api.nvim_buf_set_lines(0, start_pos[1] - 1, end_pos[1], false, decoded_lines)
+    transform_selection(base64_decode)
 end
 
 return M
